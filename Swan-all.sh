@@ -558,9 +558,9 @@ install_dependencies(){
         echo -e "[${green}Info${plain}] Checking the EPEL repository complete..."
 
         yum_depends=(
-            unzip gzip openssl openssl-devel gcc python python-devel python-setuptools pcre pcre-devel libtool libevent
+            unzip gzip openssl openssl-devel gcc python python-devel python-setuptools pcre pcre-devel pcre2-devel libtool libevent
             autoconf automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel
-            libev-devel c-ares-devel git qrencode cmake
+            libev-devel c-ares-devel git qrencode cmake 
         )
         for depend in ${yum_depends[@]}; do
             error_detect_depends "yum -y install ${depend}"
@@ -568,7 +568,7 @@ install_dependencies(){
     elif check_sys packageManager apt; then
         apt_depends=(
             gettext build-essential unzip gzip python3 python3-dev python3-setuptools curl openssl libssl-dev
-            autoconf automake libtool gcc make perl cpio libpcre3 libpcre3-dev zlib1g-dev libev-dev libc-ares-dev libcork-dev libipset-dev git qrencode cmake
+            autoconf automake libtool gcc make perl cpio libpcre3 libpcre3-dev libpcre2-dev pkg-config zlib1g-dev libev-dev libc-ares-dev libcork-dev libipset-dev git qrencode cmake
         )
 
         apt-get -y update
