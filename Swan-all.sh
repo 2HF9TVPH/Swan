@@ -298,8 +298,7 @@ get_ipv6(){
 }
 
 get_libev_ver(){
-    libev_ver=$(wget --no-check-certificate -qO- https://api.github.com/repos/shadowsocks/shadowsocks-libev/releases/latest | grep 'tag_name' | cut -d\" -f4)
-    [ -z ${libev_ver} ] && libev_ver="v3.3.5"
+    libev_ver="v3.3.5"
 }
 
 get_opsy(){
