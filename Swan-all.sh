@@ -560,7 +560,7 @@ install_dependencies(){
         yum_depends=(
             unzip gzip openssl openssl-devel gcc python python-devel python-setuptools pcre pcre-devel libtool libevent
             autoconf automake make curl curl-devel zlib-devel perl perl-devel cpio expat-devel gettext-devel
-            libev-devel c-ares-devel git qrencode
+            libev-devel c-ares-devel git qrencode cmake
         )
         for depend in ${yum_depends[@]}; do
             error_detect_depends "yum -y install ${depend}"
@@ -568,7 +568,7 @@ install_dependencies(){
     elif check_sys packageManager apt; then
         apt_depends=(
             gettext build-essential unzip gzip python3 python3-dev python3-setuptools curl openssl libssl-dev
-            autoconf automake libtool gcc make perl cpio libpcre3 libpcre3-dev zlib1g-dev libev-dev libc-ares-dev libcork-dev libipset-dev git qrencode
+            autoconf automake libtool gcc make perl cpio libpcre3 libpcre3-dev zlib1g-dev libev-dev libc-ares-dev libcork-dev libipset-dev git qrencode cmake
         )
 
         apt-get -y update
@@ -973,8 +973,12 @@ install_shadowsocks_libev(){
     cd ${cur_dir}
     tar zxf ${shadowsocks_libev_file}.tar.gz
     cd ${shadowsocks_libev_file}
+    if [ -f "./CMakeLists.txt" ]; then
+        mkdir -p build && cd build
+        cmake .. -DWITH_DOC_HTML=OFF -DWITH_DOC_MAN=OFF -DWITH_EMBEDDED_SRC=ON && make && make install
+    else
         if [ ! -f "./configure" ] && [ -f "./autogen.sh" ]; then
-        ./autogen.sh
+            ./autogen.sh
         fi
     ./configure --disable-documentation && make && make install
     if [ $? -eq 0 ]; then
