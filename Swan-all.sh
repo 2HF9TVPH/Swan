@@ -299,7 +299,7 @@ get_ipv6(){
 
 get_libev_ver(){
     libev_ver=$(wget --no-check-certificate -qO- https://api.github.com/repos/shadowsocks/shadowsocks-libev/releases/latest | grep 'tag_name' | cut -d\" -f4)
-    [ -z ${libev_ver} ] && libev_ver="v3.3.5" && echo -e "[${red}Error${plain}] Get shadowsocks-libev latest version failed" && exit 1
+    [ -z ${libev_ver} ] && libev_ver="v3.3.5"
 }
 
 get_opsy(){
@@ -980,8 +980,8 @@ install_shadowsocks_libev(){
         if [ ! -f "./configure" ] && [ -f "./autogen.sh" ]; then
             ./autogen.sh
         fi
-    ./configure --disable-documentation && make && make install
-        fi
+        ./configure --disable-documentation && make && make install
+    fi
     if [ $? -eq 0 ]; then
         chmod +x ${shadowsocks_libev_init}
         local service_name=$(basename ${shadowsocks_libev_init})
