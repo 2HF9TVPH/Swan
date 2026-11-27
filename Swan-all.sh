@@ -44,6 +44,9 @@ libsodium_url="https://github.com/jedisct1/libsodium/releases/download/1.0.18-RE
 mbedtls_file='mbedtls-2.16.12'
 mbedtls_url='https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/v2.16.12.tar.gz'
 
+shadowsocks_libev_file="shadowsocks-libev-3.3.5"
+shadowsocks_libev_url="https://github.com/shadowsocks/shadowsocks-c/releases/download/v3.3.5/shadowsocks-libev-3.3.5.tar.gz"
+
 shadowsocks_python_file="shadowsocks-master"
 shadowsocks_python_url="https://github.com/shadowsocks/shadowsocks/archive/master.zip"
 shadowsocks_python_init="/etc/init.d/shadowsocks-python"
@@ -297,11 +300,6 @@ get_ipv6(){
     [ -z ${ipv6} ] && return 1 || return 0
 }
 
-get_libev_ver(){
-    libev_ver=$(wget --no-check-certificate -qO- https://api.github.com/repos/shadowsocks/shadowsocks-libev/releases/latest | grep 'tag_name' | cut -d\" -f4)
-    [ -z ${libev_ver} ] && echo -e "[${red}Error${plain}] Get shadowsocks-libev latest version failed" && exit 1
-}
-
 get_opsy(){
     [ -f /etc/redhat-release ] && awk '{print ($1,$3~/^[0-9]/?$3:$4)}' /etc/redhat-release && return
     [ -f /etc/os-release ] && awk -F'[= "]' '/PRETTY_NAME/{print $3,$4,$5}' /etc/os-release && return
@@ -374,9 +372,6 @@ download_files(){
             download "${shadowsocks_go_init}" "${shadowsocks_go_debian}"
         fi
     elif [ "${selected}" == "4" ]; then
-        get_libev_ver
-        shadowsocks_libev_file="shadowsocks-libev-$(echo ${libev_ver} | sed -e 's/^[a-zA-Z]//g')"
-        shadowsocks_libev_url="https://github.com/shadowsocks/shadowsocks-libev/releases/download/${libev_ver}/${shadowsocks_libev_file}.tar.gz"
 
         download "${shadowsocks_libev_file}.tar.gz" "${shadowsocks_libev_url}"
         if check_sys packageManager yum; then
