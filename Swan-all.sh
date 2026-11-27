@@ -981,6 +981,7 @@ install_shadowsocks_libev(){
             ./autogen.sh
         fi
     ./configure --disable-documentation && make && make install
+        fi
     if [ $? -eq 0 ]; then
         chmod +x ${shadowsocks_libev_init}
         local service_name=$(basename ${shadowsocks_libev_init})
